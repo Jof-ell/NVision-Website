@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eNVision - Order</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/order.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">eNVision</div>
+        <nav>
+            <a href="index.html">Homepage</a>
+            <a href="product.html">Products</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="reward.html">Rewards</a>
+            <a href="order.html" class="active">Order</a>
+        </nav>
+        <div class="nav-auth">
+            <a href="reward.html" class="profile-icon">👤</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="split-view">
+            
+            <div class="side-product">
+                <div class="card" style="width: 100%;">
+                    <div class="card-img">
+                        <img src="assets/images/aero_frame.png" alt="Product Image" id="order-img">
+                    </div>
+                    <h3 id="order-title">Nama Produk</h3>
+                    <div class="rating">★★★★★</div>
+                    <div class="price" id="order-price">$ 0.00</div>
+                    <p class="desc-placeholder">Premium eyewear designed for your everyday lifestyle.</p>
+                </div>
+            </div>
+
+            <div class="side-form">
+                <form action="#" method="POST">
+                    <div class="input-box">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe">
+                    </div>
+
+                    <div class="input-box">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="example@mail.com">
+                    </div>
+
+                    <div class="input-box">
+                        <label>Payment Methods</label>
+                        <div class="row-selection">
+                            <label><input type="radio" name="payment" value="cash"> Cash</label>
+                            <label><input type="radio" name="payment" value="transfer"> Transfer Bank</label>
+                            <label><input type="radio" name="payment" value="ewallet"> E-Wallet</label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Add-Ons</label>
+                        <div class="row-selection">
+                            <label style="display:block; margin-bottom: 6px;">
+                                <input type="checkbox" name="addons" value="blue"> Blue Light Protection Lens (+$15)
+                            </label>
+                            <label style="display:block; margin-bottom: 6px;">
+                                <input type="checkbox" name="addons" value="coating"> Premium Lens Coating (+$10)
+                            </label>
+                            <label style="display:block; margin-bottom: 6px;">
+                                <input type="checkbox" name="addons" value="warranty"> Extended Warranty (+$12)
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Order</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Products</h4>
+                <p>Eyeglasses | Contact Lenses<br>Sunglasses | Accessories</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>📍 Bekasi, Indonesia<br>✉️ info@eNVision.com<br>📞 +62 812-3456-7890</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <p>📸 Instagram | 🎵 TikTok<br>📘 Facebook | 🐦 X/Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const orderImg = document.getElementById('order-img');
+            const orderTitle = document.getElementById('order-title');
+            const orderPrice = document.getElementById('order-price');
+
+            const namaBarang = localStorage.getItem('checkoutNama');
+            const hargaBarang = localStorage.getItem('checkoutHarga');
+            const gambarBarang = localStorage.getItem('checkoutGambar');
+
+            if (namaBarang && hargaBarang && gambarBarang) {
+                if (orderImg) orderImg.src = gambarBarang;
+                if (orderTitle) orderTitle.textContent = namaBarang;
+                if (orderPrice) orderPrice.textContent = hargaBarang;
+            }
+
+            const orderForm = document.querySelector('.side-form form');
+            if (orderForm) {
+                orderForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const payment = document.querySelector('input[name="payment"]:checked');
+
+                    if (!name || !email || !payment) {
+                        alert('Mohon isi Nama, Email, dan Pilih Metode Pembayaran!');
+                        return;
+                    }
+
+                    alert(`Terima kasih ${name}! Pesanan ${namaBarang || "Produk"} kamu berhasil diproses.`);
+                    
+                    localStorage.removeItem('checkoutNama');
+                    localStorage.removeItem('checkoutHarga');
+                    localStorage.removeItem('checkoutGambar');
+                    window.location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
